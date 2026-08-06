@@ -1,0 +1,99 @@
+---
+const links = [
+    { label: "Home", href: "/" },
+    { label: "Research", href: "/researching" },
+    { label: "Teaching", href: "/teaching" },
+    { label: "CV", href: "/cv.pdf" }
+];
+---
+
+<div id="mobile-menu-container">
+
+    <button id="menu-button" class="text-text" aria-label="Open menu">
+
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="h-7 w-7">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+        </svg>
+
+    </button>
+
+
+    <div id="mobile-menu" class="fixed left-0 top-24 hidden w-full border-b border-border bg-surface/95 backdrop-blur opacity-0 -translate-y-2.5 transition-all duration-300">
+
+        <nav class="flex flex-col items-center gap-6 py-8">
+
+            {
+                links.map((link) => (
+                    <a
+                        href={link.href}
+                        class="font-body text-lg font-semibold tracking-wide text-text transition duration-300 hover:text-primary"
+                    >
+                        {link.label}
+                    </a>
+                ))
+            }
+
+        </nav>
+
+    </div>
+
+</div>
+
+
+<script>
+    function setupMobileMenu() {
+
+        const button = document.querySelector("#menu-button");
+        const menu = document.querySelector("#mobile-menu");
+
+
+        if (!button || !menu) return;
+
+
+        button.addEventListener("click", () => {
+
+            const isHidden = menu.classList.contains("hidden");
+
+
+            if (isHidden) {
+
+                menu.classList.remove("hidden");
+
+                setTimeout(() => {
+                    menu.classList.remove("opacity-0", "translate-y-[-10px]");
+                    menu.classList.add("opacity-100", "translate-y-0");
+                }, 10);
+
+
+            } else {
+
+                menu.classList.add("opacity-0", "translate-y-[-10px]");
+                menu.classList.remove("opacity-100", "translate-y-0");
+
+
+                setTimeout(() => {
+                    menu.classList.add("hidden");
+                }, 300);
+
+            }
+
+        });
+
+
+        menu.querySelectorAll("a").forEach((link) => {
+
+            link.addEventListener("click", () => {
+
+                menu.classList.add("hidden");
+
+            });
+
+        });
+
+    }
+
+
+    setupMobileMenu();
+
+    document.addEventListener("astro:after-swap", setupMobileMenu);
+</script>

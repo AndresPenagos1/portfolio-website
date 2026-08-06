@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+/* FONTS*/
+
+@font-face {
+  font-family: "Montserrat";
+  src: url("/fonts/Montserrat/montserrat-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lato";
+  src: url("/fonts/Lato/lato-latin-300-normal.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lato";
+  src: url("/fonts/Lato/lato-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lato";
+  src: url("/fonts/Lato/lato-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* THEME TOKENS*/
+
+@theme {
+  /* Brand */
+  --color-utah-red: #be0000;
+  --color-red-rocks: #890000;
+  --color-utah-black: #000000;
+  --color-utah-white: #ffffff;
+  --color-zion-cinder: #707271;
+
+  /* Accent */
+  --color-wasatch-sunrise: #ffb81d;
+  --color-great-salt-lake: #3abfc0;
+  --color-granite-peak: #708e99;
+  --color-salt-flat-green: #6cc24a;
+
+  /* Semantic */
+  --color-primary: var(--color-utah-red);
+  --color-primary-hover: var(--color-red-rocks);
+
+  --color-background: #f7f9fb;
+  --color-surface: #ffffff;
+
+  --color-text: #1f2937;
+  --color-text-muted: var(--color-zion-cinder);
+
+  --color-border: #e5e7eb;
+
+  /* Typography */
+  --font-heading: "Montserrat", sans-serif;
+  --font-body: "Lato", sans-serif;
+}
+
+/* BASE*/
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    font-family: var(--font-body);
+    background-color: var(--color-background);
+    color: var(--color-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: var(--color-primary);
+    color: white;
+  }
+}

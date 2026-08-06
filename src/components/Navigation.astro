@@ -1,0 +1,16 @@
+---
+const links = [
+    { label: "Home", href: "/" },
+    { label: "Research", href: "/researching" },
+    { label: "Teaching", href: "/teaching" },
+    { label: "About", href: "/about" }
+];
+---
+
+<nav class="hidden lg:flex items-center gap-10">
+    {links.map((link) => (
+        <a href={link.href} class="font-body text-base lg:text-lg xl:text-xl font-bold tracking-[0.08em] text-black transition-colors duration-300 hover:text-wasatch-sunrise">
+            {link.label}
+        </a>
+    ))}
+</nav>
