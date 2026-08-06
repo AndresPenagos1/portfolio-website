@@ -58,6 +58,3 @@ collections:
       - label: "PDF"
         name: "pdf"
         widget: "file"
-
-        media_folder: "public/uploads/research"
-        public_folder: "uploads/research"
