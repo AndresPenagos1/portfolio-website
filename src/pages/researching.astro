@@ -1,39 +1,39 @@
-<!-- ---
+---
 import Layout from "../layouts/Layout.astro";
-import ResearchCard from "../components/ResearchCard.astro";
-import research from "../content/research/research.yaml";
+import SectionHeader from "../components/sections/SectionHeader.astro";
+import EmptySection from "../components/sections/EmptySection.astro";
+import ResearchCard from "../components/cards/ResearchCard.astro";
+import { getCollection } from "astro:content";
+
+const research = await getCollection("research");
 ---
 
 <Layout title="Research">
 
-    <section class="mx-auto max-w-7xl px-6 py-24 lg:px-8">
+
+<section class="mx-auto max-w-6xl px-6 py-24 lg:px-8">
+
+    <SectionHeader
+        eyebrow="Research"
+        title="Publications & Projects"
+    />
 
 
-        <header class="max-w-3xl">
-
-            <p class="font-body text-sm font-semibold uppercase tracking-[0.3em] text-primary">
-                Research
-            </p>
-
-
-            <h1 class="mt-5 font-heading text-5xl font-bold text-text">
-                Selected Work
-            </h1>
-
-        </header>
-
-
-        <div class="mt-12 grid gap-6">
-
-            {
+    <div class="mt-12 space-y-6">
+        {
+             research.length > 0 ? (
                 research.map((paper) => (
-                    <ResearchCard {...paper} />
+                    <ResearchCard {...paper.data} />
                 ))
-            }
+            ) : (
+                <EmptySection 
+                    title="No research projects yet"
+                    message="Publications and research projects will be avaible soon."
+                />
+            )
+        }
+    </div>
+</section>
 
-        </div>
 
-
-    </section>
-
-</Layout> -->
+</Layout>

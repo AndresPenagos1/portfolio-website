@@ -1,0 +1,34 @@
+---
+import type { Debug } from "astro:components";
+
+const links = [
+    { label: "Home", href: "/" },
+    { label: "Research", href: "/researching" },
+    { label: "Teaching", href: "/teaching" },
+    { label: "CV", href: "/uploads/cv/cv.pdf"}
+];
+
+const currentPath = Astro.url.pathname;
+---
+
+<nav class="hidden lg:flex items-center gap-10">
+    {links.map((link) => {
+        const isActive = currentPath === link.href;
+
+        return (
+            <a
+                href={link.href}
+                aria-current={isActive ? "page" : undefined}
+                class:list={[
+                    "relative font-body text-base lg:text-lg xl:text-xl font-bold tracking-[0.08em] transition-colors duration-300",
+                    isActive
+                        ? "text-slate-400 after:scale-x-100"
+                        : "text-white hover:text-purple-300 hover:after:scale-x-100",
+                    "after:absolute after:left-1 after:right-1 after:-bottom-2 after:h-px after:rounded-full after:bg-current after:origin-center after:scale-x-0 after:transition-transform after:duration-300"
+                ]}
+            >
+                {link.label}
+            </a>
+        );
+    })}
+</nav>

@@ -1,0 +1,27 @@
+---
+import Navigation from "./Navigation.astro";
+import MobileMenu from "./MobileMenu.astro";
+import { Image } from "astro:assets";
+import file from "../../assets/file.svg";
+import file1 from "../../assets/images/Logo_v2_White.png";
+import img_v2 from "../../assets/images/HeroMIN.jpeg";
+---
+
+
+<!-- Se ELIMINA 'overflow-hidden' para permitir el despliegue del menú -->
+<header
+    class="sticky top-0 z-50 border-b border-border bg-surface/95 backdrop-blur"
+    style={`background-image: url('${img_v2.src}'); background-size: cover; background-position: center;`}
+>
+    <!-- Capa oscura superpuesta -->
+    <div class="absolute inset-0 bg-black/40 z-0"></div>
+
+    <!-- Contenido -->
+    <div class="relative z-10 mx-auto flex h-28 max-w-7xl items-center justify-between px-6 lg:px-8">
+        <a href="/" class="flex items-center gap-4">
+            <Image src={file1} alt="Logo personal" class="h-28 w-auto" />
+        </a>
+        <div class="hidden lg:block"><Navigation /></div>
+        <div class="lg:hidden"><MobileMenu /></div>
+    </div>
+</header>

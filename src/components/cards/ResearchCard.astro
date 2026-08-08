@@ -1,0 +1,73 @@
+---
+interface Props {
+    title: string;
+    author: string;
+    date: string;
+    pdf: string;
+}
+
+const { title, author, date, pdf } = Astro.props;
+
+const research = "Research"
+---
+
+
+<article class="group relative overflow-hidden rounded-2xl border border-border bg-surface p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-xl sm:p-8">
+
+    <!-- subtle hover background -->
+    <div class="pointer-events-none absolute inset-0 bg-primary/2 opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
+
+    <div class="relative flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
+
+
+        <!-- Content -->
+        <div class="min-w-0">
+            <!-- Metadata -->
+            <div class="mb-5 flex flex-wrap items-center gap-3">
+                <span class="rounded-full bg-primary/10 px-3 py-1 font-body text-xs font-semibold uppercase tracking-[0.25em] text-primary">
+                    {research}
+                </span>
+
+                <span class="hidden h-px w-8 bg-border sm:block"></span>
+
+                <time class="font-body text-sm text-text-muted">
+                    {date}
+                </time>
+            </div>
+
+            <!-- Title -->
+
+            <h2 class="max-w-3xl font-heading text-2xl font-semibold leading-snug text-text transition-colors duration-300 group-hover:text-primary sm:text-3xl lg:text-4xl">
+                {title}
+            </h2>
+
+            <!-- Author -->
+
+            <div class="mt-5 flex items-center gap-3">
+
+                <div class="flex h-9 w-9 items-center justify-center rounded-full bg-background text-primary">
+                    <svg  xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-5 w-5">
+
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.5 20.25a7.5 7.5 0 0115 0" />
+                    </svg>
+                </div>
+
+                <p class="font-body text-base text-text-muted sm:text-lg">
+                    {author}
+                </p>
+            </div>
+        </div>
+
+
+
+        <!-- PDF Button -->
+        <a href={pdf} target="_blank" rel="noopener noreferrer" class="inline-flex w-fit items-center gap-3 rounded-full border border-border px-5 py-3 font-body text-sm font-semibold uppercase tracking-[0.2em] text-text transition-all duration-300 hover:border-primary hover:bg-primary hover:text-white"
+        >
+            View PDF
+
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+            </svg>
+        </a>
+    </div>
+</article>

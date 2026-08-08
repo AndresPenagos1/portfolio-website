@@ -1,0 +1,153 @@
+---
+interface Props {
+  title?: string;
+  message?: string;
+}
+
+const {
+  title = "No content available yet",
+  message = "This section is currently being updated. New information will be available soon."
+} = Astro.props;
+---
+
+<div class="flex min-h-80 items-center justify-center rounded-2xl border border-border bg-surface/60 px-6 py-8">
+
+  <div class="max-w-md text-center">
+
+    <!-- Fantasmita SVG Animado -->
+    <div class="ghost-wrapper mx-auto mb-4">
+      <svg viewBox="0 0 560 380" xmlns="http://www.w3.org/2000/svg" aria-label="Lost ghost" role="img">
+        <defs>
+          <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="8" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+
+          <linearGradient id="ghostGradient" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="100%" stop-color="#c5d7d0" />
+          </linearGradient>
+        </defs>
+
+        <g id="ghost-all">
+          <ellipse cx="280" cy="340" rx="105" ry="15" fill="rgba(0,0,0,0.12)" />
+
+          <path d="M170 285 C170 275 175 268 175 255 L175 145 C175 80 220 45 280 45 C340 45 385 80 385 145 L385 255 C385 270 390 280 400 290 C385 300 375 285 360 295 C345 305 335 300 320 290 C305 280 295 300 280 300 C265 300 255 280 240 290 C225 300 215 305 200 295 C185 285 175 300 160 290 Z" fill="url(#ghostGradient)" filter="url(#glow)" stroke="#b8cecb" stroke-width="3" />
+
+          <path d="M190 255 L190 150 C190 95 225 65 280 65 C335 65 370 95 370 150 L370 255 C350 245 335 270 315 255 C300 245 295 270 280 270 C265 270 255 245 240 255 C220 270 205 245 190 255 Z" fill="#ffffff" opacity="0.8" />
+
+          <g id="ghost--eyes">
+            <ellipse cx="235" cy="160" rx="13" ry="22" fill="#111827" />
+            <ellipse cx="325" cy="160" rx="13" ry="22" fill="#111827" />
+          </g>
+
+          <g class="mouths" fill="none" stroke="#111827" stroke-width="7" stroke-linecap="round">
+            <path class="mouth--sad" d="M255 220 Q280 200 305 220" opacity="0" />
+            <path class="mouth--straight" d="M255 215 L305 215" opacity="0" />
+            <path class="mouth--smile" d="M250 210 Q280 245 310 210" opacity="0" />
+            <path class="mouth--curious" d="M260 215 Q280 225 300 215" opacity="0" />
+            <ellipse class="mouth--surprised" cx="280" cy="220" rx="13" ry="18" fill="#111827" stroke="none" opacity="0" />
+          </g>
+
+          <ellipse class="blush" cx="215" cy="195" rx="22" ry="10" fill="#f3a6b4" />
+          <ellipse class="blush" cx="345" cy="195" rx="22" ry="10" fill="#f3a6b4" />
+
+          <g class="arm--left">
+            <path d="M180 190 C145 185 125 205 105 225" fill="none" stroke="#dce7e3" stroke-width="20" stroke-linecap="round" />
+            <circle cx="100" cy="230" r="12" fill="#f8faf9" />
+          </g>
+
+          <g class="arm--right-lower">
+            <path d="M380 190 C415 190 435 210 450 235" fill="none" stroke="#dce7e3" stroke-width="20" stroke-linecap="round" />
+            <circle cx="453" cy="240" r="13" fill="#f8faf9" />
+          </g>
+        </g>
+
+        <g id="ghost-friendly-all">
+          <circle cx="480" cy="95" r="25" fill="#dce7e3" opacity="0.4" />
+          <path d="M465 110 L465 90 C465 75 475 65 490 65 C505 65 515 75 515 90 L515 110 C510 105 505 115 500 110 C495 105 490 115 485 110 C480 105 475 115 470 110 Z" fill="#f8faf9" stroke="#dce7e3" stroke-width="2" opacity="0.95" />
+          <circle cx="480" cy="87" r="3" fill="#111827" />
+          <circle cx="500" cy="80" r="3" fill="#111827" />
+        </g>
+      </svg>
+    </div>
+
+    <h3 class="font-heading text-xl font-semibold text-slate-900">
+      {title}
+    </h3>
+
+    <p class="mt-2 font-body text-base leading-relaxed text-text-muted">
+      {message}
+    </p>
+
+  </div>
+
+</div>
+
+<style>
+  .ghost-wrapper {
+    width: 200px; /* Tamaño perfecto para tarjetas de sección vacía */
+    animation: float 4s ease-in-out infinite;
+    filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.1));
+  }
+
+  .ghost-wrapper svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .blush {
+    opacity: .65;
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ghost-wrapper {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  type Expression = "sad" | "straight" | "happy" | "curious" | "surprised";
+
+  const mouths: Record<Expression, SVGElement | null> = {
+    sad: document.querySelector<SVGElement>(".mouth--sad"),
+    straight: document.querySelector<SVGElement>(".mouth--straight"),
+    happy: document.querySelector<SVGElement>(".mouth--smile"),
+    curious: document.querySelector<SVGElement>(".mouth--curious"),
+    surprised: document.querySelector<SVGElement>(".mouth--surprised")
+  };
+
+  function setExpression(expression: Expression): void {
+    Object.values(mouths).forEach(mouth => {
+      if (mouth) mouth.style.opacity = "0";
+    });
+
+    const mouth = mouths[expression];
+    if (mouth) mouth.style.opacity = "1";
+  }
+
+  setExpression("straight");
+
+  setTimeout(() => setExpression("sad"), 3000);
+  setTimeout(() => setExpression("straight"), 6000);
+
+  setInterval(() => {
+    setExpression("curious");
+    setTimeout(() => setExpression("surprised"), 1000);
+    setTimeout(() => setExpression("happy"), 2000);
+  }, 7000);
+</script>

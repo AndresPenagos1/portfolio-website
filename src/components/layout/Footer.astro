@@ -1,0 +1,73 @@
+---
+import { getCollection } from "astro:content";
+const profiles = await getCollection("profile");
+
+const person = profiles[0].data;
+console.log(person.email)
+const currentYear = new Date().getFullYear();
+
+
+---
+
+<footer class="relative mt-20 bg-surface">
+
+    <!-- Wave separator -->
+    <div class="absolute -top-12 left-0 w-full overflow-hidden leading-none">
+        <svg class="h-12 w-full" viewBox="0 0 1200 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0,60 C250,10 450,110 700,60 C900,20 1050,90 1200,50 V120 H0 Z" class="fill-surface"/>
+        </svg>
+    </div>
+
+
+    <div class="mx-auto max-w-5xl px-6 py-10 lg:px-8">
+        <div class="flex flex-col gap-8 sm:flex-row sm:items-start sm:justify-between">
+
+            <!-- Contact -->
+            <div>
+                <p class="font-body text-sm font-semibold uppercase tracking-[0.3em] text-primary">
+                    Contact
+                </p>
+
+                <div class="mt-4 flex items-center gap-3">
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke-width="1.8"
+                        stroke="currentColor"
+                        class="h-6 w-6 text-primary"
+                    >
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25H4.5a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0L12 13.5 2.25 6.75"
+                        />
+                    </svg>
+
+
+                    <a href=`mailto:${person.email}` class="font-body text-base text-text-muted transition hover:text-primary">
+                        {person.email}
+                    </a>
+                </div>
+            </div>
+
+            <!-- Academic -->
+            <div>
+                <p class="font-body text-sm font-semibold uppercase tracking-[0.3em] text-primary">
+                    Academic Profile
+                </p>
+
+
+                <a href="#" class="mt-4 block font-body text-base text-text-muted transition hover:text-primary">
+                    ORCID
+                </a>
+            </div>
+        </div>
+
+        <div class="mt-10 border-t border-border pt-6 text-center">
+            <p class="font-body text-sm text-text-muted">
+                © {currentYear} {person.name}
+            </p>
+        </div>
+    </div>
+</footer>
