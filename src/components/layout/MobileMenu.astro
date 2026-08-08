@@ -1,12 +1,11 @@
 ---
 const links = [
-    { label: "Home", href: "/" },
-    { label: "Research", href: "/researching" },
-    { label: "Teaching", href: "/teaching" },
-    { label: "CV", href: "/cv.pdf" }
+    { label: "Home", href: import.meta.env.BASE_URL },
+    { label: "Research", href: `${import.meta.env.BASE_URL}researching` },
+    { label: "Teaching", href: `${import.meta.env.BASE_URL}teaching` },
+    { label: "CV", href: `${import.meta.env.BASE_URL}cv.pdf` },
 ];
 ---
-
 <div id="mobile-menu-container">
 
     <button id="menu-button" class="relative z-100 text-white" aria-label="Open menu">
