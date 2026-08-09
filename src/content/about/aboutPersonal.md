@@ -1,7 +1,6 @@
 ---
 email: andres.penagos@utah.edu
 name: Andres Montesinos Penagos
-orcid: Ninguno
 cv: /uploads/cv/cv_2.pdf
 ---
 I'm Andres Montesinos, a first-year PhD student in the Department of Mathematics at the University of Utah.

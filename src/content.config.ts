@@ -38,7 +38,6 @@ const profile = defineCollection({
     schema: z.object({
         email: z.string(),
         name: z.string(),
-        orcid: z.string(),
         cv: z.string()
     })
 });

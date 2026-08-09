@@ -4,12 +4,12 @@ import { getCollection } from "astro:content";
 const profiles = await getCollection("profile");
 const person = profiles[0]?.data;
 
-const orcid = person.orcid.trim();
+// const orcid = person.orcid.trim();
 
-const orcidURL = orcid && orcid.toLowerCase() !== "ninguno" 
-        ? orcid.startsWith("https")
-        ? orcid:`https://orcid.org/${orcid}`
-        :null;
+// const orcidURL = orcid && orcid.toLowerCase() !== "ninguno" 
+//         ? orcid.startsWith("https")
+//         ? orcid:`https://orcid.org/${orcid}`
+//         :null;
 
 const currentYear = new Date().getFullYear();
 ---
@@ -49,7 +49,7 @@ const currentYear = new Date().getFullYear();
             </div>
 
             <!-- Academic -->
-            <div>
+            <!-- <div>
                 <p class="font-body text-sm font-semibold uppercase tracking-[0.3em] text-primary">
                     Academic Profile
                 </p>
@@ -66,7 +66,7 @@ const currentYear = new Date().getFullYear();
                             </span>
                     )
                 } 
-            </div>
+            </div> -->
         </div>
 
         <div class="mt-10 border-t border-border pt-6 text-center">

@@ -28,10 +28,6 @@ collections:
             name: "email"
             widget: "string"
 
-          - label: "ORCID"
-            name: "orcid"
-            widget: "string"
-
           - label: "CV"
             name: "cv"
             widget: "file"
