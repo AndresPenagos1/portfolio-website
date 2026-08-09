@@ -2,8 +2,6 @@ backend:
   name: github
   repo: lant745/portafolio-website
   branch: main
-  base_url: https://lant745.github.io/portafolio-website/
-  auth_endpoint: oauth
 
 media_folder: "public/uploads"
 public_folder: "/uploads"
