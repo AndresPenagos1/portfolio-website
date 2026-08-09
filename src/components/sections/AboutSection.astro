@@ -6,27 +6,43 @@ import ImgAbout_v2 from "../../assets/images/ImgAbout_v2.jpeg"
 
 const content = await aboutPersonal.compiledContent();
 ---
-
-<section class="mx-auto max-w-7xl px-6 py-32 lg:px-8">
+<section class="mx-auto max-w-7xl px-6 py-32 lg:px-8" aria-labelledby="about-heading">
     <div class="grid items-center gap-20 lg:grid-cols-[420px_1fr]">
-        
-        <!-- Image -->
+
+        <!-- Portrait -->
         <div class="group relative">
-            <div class="absolute -inset-6 rounded-[3rem] bg-primary/10 blur-3xl transition duration-700 group-hover:bg-primary/20"></div>
-            <Image src={ImgAbout_v2} alt="Portrait of Andres Montesinos" loading="eager" fetchpriority="high" decoding="sync" class="relative aspect-4/5 w-full rounded-[2.5rem] object-cover shadow-2xl transition duration-700 group-hover:scale-[1.03]" />
+            <div
+                class="absolute -inset-6 rounded-[3rem] bg-primary/10 blur-3xl transition duration-700 group-hover:bg-primary/20"
+                aria-hidden="true"
+            ></div>
+
+            <Image
+                src={ImgAbout_v2}
+                alt="Portrait of Andres Montesinos"
+                loading="eager"
+                fetchpriority="high"
+                decoding="sync"
+                class="relative aspect-4/5 w-full rounded-[2.5rem] object-cover shadow-2xl transition duration-700 group-hover:scale-[1.03]"
+            />
         </div>
 
-        <!-- Text -->
+        <!-- Biography -->
         <div class="max-w-4xl">
             <div class="mb-10 flex items-center gap-5">
-                <span class="h-px w-20 bg-primary"></span>
-                <p class="animate-fade-in font-body text-sm font-semibold uppercase tracking-[0.45em] text-primary">About me</p>
+                <span
+                    class="h-px w-20 bg-primary"
+                    aria-hidden="true"
+                ></span>
+
+                <h2 id="about-heading" class="animate-fade-in font-body text-sm font-semibold uppercase tracking-[0.45em] text-primary">
+                    About me
+                </h2>
             </div>
 
-            <article class="prose max-w-none font-body text-2xl leading-[1.8] text-text-muted lg:prose-p:text-3xl text-justify">
+            <div  class="prose max-w-none font-body text-2xl leading-[1.8] text-text-muted lg:prose-p:text-3xl text-justify">
                 <Fragment set:html={content} />
-            </article>
+            </div>
         </div>
 
     </div>
-</section>   
+</section>
