@@ -14,6 +14,8 @@ collections:
 #  Collección About (Archivo único)
   - name: "about"
     label: "About"
+    media_folder: "../../../public/uploads/cv"
+    public_folder: "/uploads/cv"
 
     files:
       - file: "src/content/about/aboutPersonal.md"
