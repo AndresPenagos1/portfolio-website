@@ -48,7 +48,7 @@ collections:
     extension: "yaml"
     format: "yaml"
 
-    media_folder: "../../public/uploads/research"
+    media_folder: "../../../public/uploads/research"
     public_folder: "/uploads/research"
 
     slug: "{{title}}" # Se define cómo se nombraran los archivos
@@ -80,7 +80,7 @@ collections:
     extension: "yaml"
     format: "yaml"
 
-    media_folder: "../../public/uploads/teaching"
+    media_folder: "../../../public/uploads/teaching"
     public_folder: "/uploads/teaching"
 
     slug: "{{title}}" # Se define cómo se nombraran los archivos
