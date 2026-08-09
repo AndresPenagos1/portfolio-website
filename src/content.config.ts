@@ -39,6 +39,7 @@ const profile = defineCollection({
         email: z.string(),
         name: z.string(),
         orcid: z.string(),
+        cv: z.string()
     })
 });
 

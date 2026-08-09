@@ -28,6 +28,10 @@ collections:
             name: "orcid"
             widget: "string"
 
+          - label: "CV"
+            name: "cv"
+            widget: "file"
+
           - label: "Biography"
             name: "body"
             widget: "markdown"

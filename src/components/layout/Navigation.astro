@@ -1,14 +1,7 @@
 
 ---
-const links = [
-    { label: "Home", href: import.meta.env.BASE_URL },
-    { label: "Research", href: `${import.meta.env.BASE_URL}/researching` },
-    { label: "Teaching", href: `${import.meta.env.BASE_URL}/teaching` },
-    { label: "CV", href: `${import.meta.env.BASE_URL}/cv.pdf` },
-];
 
-
-
+import { links } from "../../lib/navigation";
 const currentPath = Astro.url.pathname;
 ---
 
@@ -19,6 +12,8 @@ const currentPath = Astro.url.pathname;
         return (
             <a
                 href={link.href}
+                target= {link.external ? "_blank" : undefined}
+                rel={link.external ? "noopener noreferrer" : undefined}
                 aria-current={isActive ? "page" : undefined}
                 class:list={[
                     "relative font-body text-base lg:text-lg xl:text-xl font-bold tracking-[0.08em] transition-colors duration-300",

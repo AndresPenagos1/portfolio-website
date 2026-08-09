@@ -1,10 +1,6 @@
 ---
-const links = [
-    { label: "Home", href: import.meta.env.BASE_URL },
-    { label: "Research", href: `${import.meta.env.BASE_URL}/researching` },
-    { label: "Teaching", href: `${import.meta.env.BASE_URL}/teaching` },
-    { label: "CV", href: `${import.meta.env.BASE_URL}/cv.pdf` },
-];
+
+import { links } from "../../lib/navigation"
 ---
 <div id="mobile-menu-container">
 
@@ -25,6 +21,8 @@ const links = [
                 links.map((link) => (
                     <a
                         href={link.href}
+                        target= {link.external ? "_blank" : undefined}
+                        rel={link.external ? "noopener noreferrer" : undefined}
                         class="font-body text-lg font-semibold tracking-wide text-text transition duration-300 hover:text-primary"
                     >
                         {link.label}

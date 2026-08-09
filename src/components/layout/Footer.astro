@@ -3,6 +3,14 @@ import { getCollection } from "astro:content";
 
 const profiles = await getCollection("profile");
 const person = profiles[0]?.data;
+
+const orcid = person.orcid.trim();
+
+const orcidURL = orcid && orcid.toLowerCase() !== "ninguno" 
+        ? orcid.startsWith("https")
+        ? orcid:`https://orcid.org/${orcid}`
+        :null;
+
 const currentYear = new Date().getFullYear();
 ---
 
@@ -11,12 +19,12 @@ const currentYear = new Date().getFullYear();
     <!-- Wave separator -->
     <div class="absolute -top-12 left-0 w-full overflow-hidden leading-none z-10">
         <svg 
-            class="h-12 w-full fill-surface" 
+            class="h-12 w-full" 
             viewBox="0 0 1200 120" 
             preserveAspectRatio="none" 
             xmlns="http://www.w3.org/2000/svg"
         >
-            <path d="M0,60 C250,10 450,110 700,60 C900,20 1050,90 1200,50 V120 H0 Z" />
+            <path d="M0,60 C250,10 450,110 700,60 C900,20 1050,90 1200,50 V120 H0 Z" fill="var(--color-surface)" />
         </svg>
     </div>
 
@@ -57,15 +65,24 @@ const currentYear = new Date().getFullYear();
                     Academic Profile
                 </p>
 
-                <a href="#" class="mt-4 block font-body text-base text-text-muted transition hover:text-primary">
-                    ORCID
-                </a>
+
+                {
+                    orcidURL ? (
+                        <a href={orcidURL} target="_blank" rel="noreferrer" class="mt-4 block font-body text-base text-text-muted transition hover:text-primary">
+                            ORCID
+                        </a>
+                    ): (
+                            <span class="mt-4 block font-body text-base text-text-muted transition hover:text-primary">
+                                ORCID
+                            </span>
+                    )
+                } 
             </div>
         </div>
 
         <div class="mt-10 border-t border-border pt-6 text-center">
             <p class="font-body text-sm text-text-muted">
-                © {currentYear} {person?.name}
+                © {currentYear} {person?.name}. All rights reserved. 
             </p>
         </div>
     </div>
