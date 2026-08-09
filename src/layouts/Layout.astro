@@ -3,7 +3,7 @@ import "../styles/global.css"
 import Footer from "../components/layout/Footer.astro"
 import Header from "../components/layout/Header.astro"
 import { ClientRouter } from "astro:transitions"
-import ogImage from "../assets/images/og-image.jpeg"
+
 
 
 interface Props {
@@ -16,9 +16,14 @@ const {
   description = "Academic portfolio featuring research, teaching, and academic work."
 } = Astro.props;
 
-
-const ogImageURL = new URL(ogImage.src, Astro.site);
+const ogImageURL = new URL(
+  `${import.meta.env.BASE_URL}/og-image.jpeg`,
+  Astro.site
+);
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+
+
+console.log(ogImageURL)
 ---
 
 <!doctype html>
