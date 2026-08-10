@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: lant745/portafolio-website
+  repo: AndresPenagos1/portfolio-website
   branch: main
   base_url: https://fragrant-unit-835b.ridelant02.workers.dev
   auth_endpoint: auth

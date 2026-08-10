@@ -8,6 +8,6 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()]
   },
-  site:  "https://lant745.github.io",
-  base: "/portafolio-website"
+  site:  "https://AndresPenagos1.github.io",
+  base: "/portfolio-website"
 });
