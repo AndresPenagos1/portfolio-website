@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://AndresPenagos1.github.io/portfolio-website/sitemap-index.xml
